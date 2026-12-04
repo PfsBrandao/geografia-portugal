@@ -793,7 +793,7 @@ renderHome();loadWD();
 </script>
 <script>
 {
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const box=document.getElementById('inst'),t=document.getElementById('instT'),b=document.getElementById('instB');let ev=null;
 let dismissed=false;try{dismissed=localStorage.getItem('gp_inst')==='x'}catch(e){}
